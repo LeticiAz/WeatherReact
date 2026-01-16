@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import axios from "axios";
 import SearchForm from "./SearchForm";
 import Forecast from "./Forecast";
@@ -20,14 +20,17 @@ export default function Weather() {
     });
   }
 
-  function search(city) {
-    const apiUrl = `https://api.shecodes.io/weather/v1/current?query=${city}&key=${apiKey}&units=metric`;
-    axios.get(apiUrl).then(handleResponse);
-  }
+  const search = useCallback(
+    function (city) {
+      const apiUrl = `https://api.shecodes.io/weather/v1/current?query=${city}&key=${apiKey}&units=metric`;
+      axios.get(apiUrl).then(handleResponse);
+    },
+    [apiKey]
+  );
 
   useEffect(() => {
     search("Aveiro");
-  }, []);
+  }, [search]);
 
   function formatDate(date) {
     const days = [
